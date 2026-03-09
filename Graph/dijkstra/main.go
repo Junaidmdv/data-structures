@@ -83,3 +83,106 @@ func main() {
 	fmt.Printf("Shortest path from node %d to %d: %d\n", start, end, dist[end])
 
 }
+
+
+// You can edit this code!
+// // Click here and start typing.
+// package main
+
+// import (
+// 	"container/heap"
+// 	"fmt"
+// 	"math"
+// )
+
+// type MinHeap []Item
+
+// type Item struct {
+// 	Node int
+// 	Wt   int
+// }
+
+// func (m *MinHeap) Push(val interface{}) {
+// 	*m = append(*m, val.(Item))
+// }
+
+// func (m *MinHeap) Pop() interface{} {
+// 	old := *m
+// 	n := len(old) - 1
+// 	val := old[n]
+// 	old = old[:n]
+// 	*m = old
+// 	return val
+// }
+
+// func (m MinHeap) Less(i, j int) bool {
+// 	return m[i].Wt < m[j].Wt
+// }
+
+// func (m MinHeap) Swap(i, j int) {
+// 	m[i], m[j] = m[j], m[i]
+// }
+
+// func (m MinHeap) Len() int {
+// 	return len(m)
+// }
+
+// type Edge struct {
+// 	Node int
+// 	Wt   int
+// }
+
+// func Dijkstra(graph [][]Edge, start int) {
+// 	dist := make([]int, len(graph))
+
+// 	for vertex := range graph {
+// 		dist[vertex] = math.MaxInt
+// 	}
+
+// 	dist[start] = 0
+
+// 	mh := MinHeap{}
+
+// 	heap.Init(&mh)
+// 	heap.Push(&mh, Item{start, 0})
+
+// 	for len(mh) > 0 {
+// 		cur := heap.Pop(&mh).(Item)
+
+// 		for _, edge := range graph[cur.Node] {
+// 			newdist := dist[cur.Node] + edge.Wt
+
+// 			if newdist < dist[edge.Node] {
+// 				dist[edge.Node] = newdist
+// 				heap.Push(&mh, Item{Node: edge.Node, Wt: edge.Wt})
+// 			}
+
+// 		}
+
+// 	}
+
+// 	fmt.Println(dist)
+// }
+
+// func main() {
+
+// 	graph := make([][]Edge, 5)
+
+// 	graph[0] = append(graph[0], Edge{1, 5})
+// 	graph[0] = append(graph[0], Edge{3, 9})
+
+// 	graph[1] = append(graph[1], Edge{0, 5})
+// 	graph[1] = append(graph[1], Edge{2, 2})
+
+// 	graph[2] = append(graph[2], Edge{1, 2})
+// 	graph[2] = append(graph[2], Edge{3, 3})
+// 	graph[2] = append(graph[2], Edge{4, 7})
+
+// 	graph[3] = append(graph[3], Edge{0, 9})
+// 	graph[3] = append(graph[3], Edge{2, 3})
+
+// 	graph[4] = append(graph[4], Edge{2, 7})
+
+// 	Dijkstra(graph, 0)
+
+// }
