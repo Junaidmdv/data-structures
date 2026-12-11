@@ -24,12 +24,16 @@ func Maxsum(ar []int, k int) {
 	}
 
 	fmt.Println(maxsum)
-}
+} 
+
+
+
 
 
 // Question 2 Longest Repeating Character Replacement(leetcode 424)
 
 //brute force 
+
 
 
 
